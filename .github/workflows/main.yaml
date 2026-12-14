@@ -46,12 +46,12 @@ jobs:
     steps:
       # Boilerplate
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # We need docutils for our documentation
       - if: ${{ matrix.kind == 'doc' }}
         run: sudo apt-get update && sudo apt-get install python3-docutils
       - name: Install TeX Live
-        uses: zauguin/install-texlive@v4
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4
         with:
           # The list of packages to install is in a separate file under .github/tl_packages
           # to allow reuse.
@@ -64,7 +64,7 @@ jobs:
       # 1. If we failed running tests
       - name: Archive failed test output
         if: ${{ matrix.kind == 'test' && always() }}
-        uses: zauguin/l3build-failure-artifacts@v1
+        uses: zauguin/l3build-failure-artifacts@026539ef51ae6610e45bccb99ba5478e08da2f74 # v1
         with:
           name: testfiles-${{ matrix.platform }}
           # Decide how long to keep the test output artifact:
@@ -72,7 +72,7 @@ jobs:
       # 2. If we succeed building documentation
       - name: Archive documentation
         if: ${{ matrix.kind == 'doc' && success() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Documentation
           path: "**/*.pdf"
